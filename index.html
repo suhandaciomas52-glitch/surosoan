@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id">F
+
+<head>
+    <meta charset="UTF-8">avatarS
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Bio Link | Antigravity Developer</title>
+
+    <!-- Google Fonts untuk tipografi premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:Swght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome untuk ikon media sosial dan antarmuka -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS Variables untuk mempermudah pengaturan warna & tema (Design Tokens) */
+        :root {
+            --bg-dark: #09090b;
+            --bg-card: rgba(18, 18, 24, 0.65);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(255, 255, 255, 0.25);
+            --text-primary: #f4f4f5;
+            --text-secondary: #a1a1aa;
+            --accent-color: #6366f1;
+            /* Warna Indigo Premium */
+            --accent-glow: rgba(99, 102, 241, 0.2);
+            --gradient-1: #4f46e5;
+            --gradient-2: #06b6d4;
+            --transition-speed: 0.3s;
+        }
+
+        /* Reset CSS Dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+            padding: 2.5rem 1rem;
+        }
+
+        /* Background Animated Glows (Mesh Gradient Efek Modern) */
+        .bg-glows {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .glow-1 {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(79, 70, 229, 0.25) 0%, rgba(0, 0, 0, 0) 70%);
+            top: -10%;
+            left: -10%;
+            filter: blur(80px);
+            animation: floating 12s ease-in-out infinite alternate;
+        }
+
+        .glow-2 {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.2) 0%, rgba(0, 0, 0, 0) 70%);
+            bottom: -10%;
+            right: -10%;
+            filter: blur(100px);
+            animation: floating 15s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes floating {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            100% {
+                transform: translate(60px, 40px) scale(1.15);
+            }
+        }
+
+        /* Container Utama (Glassmorphism Card) */
+        .container {
+            width: 100%;
+            max-width: 580px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 3.5rem 2.5rem;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            z-index: 1;
+            position: relative;
+        }
+
+        /* Header & Profile Section */
+        .profile-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .avatar-container {
+            position: relative;
+            width: 125px;
+            height: 125px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255, 255, 255, 0.15);
+            background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+            padding: 3px;
+            box-shadow: 0 12px 30px rgba(79, 70, 229, 0.35);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .avatar-container:hover .avatar {
+            transform: rotate(5deg) scale(1.08);
+        }
+
+        /* Status Online Badge */
+        .status-badge {
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #09090b;
+            border: 1px solid var(--border-color);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #10b981;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            position: relative;
+        }
+
+        .status-dot::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: inherit;
+            border-radius: inherit;
+            top: 0;
+            left: 0;
+            animation: statusPulse 1.8s ease-in-out infinite;
+        }
+
+        @keyframes statusPulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: scale(2.4);
+                opacity: 0;
+            }
+        }
+
+        .profile-name {
+            font-size: 1.85rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.35rem;
+            background: linear-gradient(135deg, #ffffff 60%, var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .profile-title {
+            font-size: 0.9rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 1.2rem;
+        }
+
+        .profile-bio {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            max-width: 440px;
+            margin: 0 auto;
+        }
+
+        /* Links / Nav Section (Minimal 3 Link Utama) */
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .link-card {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            padding: 1.2rem 1.5rem;
+            border-radius: 18px;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            text-align: left;
+        }
+
+        .link-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.01) 0%, rgba(255, 255, 255, 0.05) 100%);
+            opacity: 0;
+            transition: opacity var(--transition-speed);
+        }
+
+        /* Hover Effect pada Tombol Link */
+        .link-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--border-hover);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25), 0 0 20px var(--accent-glow);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .link-card:hover::before {
+            opacity: 1;
+        }
+
+        .link-icon {
+            font-size: 1.5rem;
+            margin-right: 1.25rem;
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-color);
+            transition: all var(--transition-speed);
+        }
+
+        .link-card:hover .link-icon {
+            background: var(--accent-color);
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.6);
+        }
+
+        .link-content {
+            flex: 1;
+            z-index: 1;
+        }
+
+        .link-content h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.15rem;
+            letter-spacing: -0.01em;
+        }
+
+        .link-content p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .link-arrow {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            transition: transform var(--transition-speed);
+            z-index: 1;
+        }
+
+        .link-card:hover .link-arrow {
+            transform: translateX(6px);
+            color: var(--text-primary);
+        }
+
+        /* Footer Section */
+        .footer {
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
+            text-align: center;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .social-icons a {
+            color: var(--text-secondary);
+            font-size: 1.3rem;
+            transition: all var(--transition-speed);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 1px solid transparent;
+        }
+
+        .social-icons a:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--border-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.02em;
+        }
+
+        /* Responsive Design (Mobile Friendly) */
+        @media (max-width: 640px) {
+            body {
+                padding: 1.5rem 0.75rem;
+                align-items: flex-start;
+            }
+
+            .container {
+                padding: 2.5rem 1.5rem;
+                border-radius: 20px;
+            }
+
+            .profile-name {
+                font-size: 1.6rem;
+            }
+
+            .avatar-container {
+                width: 110px;
+                height: 110px;
+            }
+
+            .link-card {
+                padding: 1rem 1.2rem;
+            }
+
+            .link-icon {
+                font-size: 1.35rem;
+                width: 38px;
+                height: 38px;
+                margin-right: 1rem;
+            }
+
+            .link-content h3 {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Animasi Latar Belakang -->
+    <div class="bg-glows">
+        <div class="glow-1"></div>
+        <div class="glow-2"></div>
+    </div>
+
+    <!-- Kontainer Utama Bio Link -->
+    <main class="container">
+
+        <!-- Bagian Profile (Header) -->
+        <header class="profile-header">
+            <div class="avatar-container">
+                <img src="avatar.png" alt="Foto Profil Budi Santoso" class="avatar">
+                <div class="status-badge" id="status-badge">
+                    <span class="status-dot"></span>
+                    Ready to Collaborate
+                </div>
+            </div>
+            <h1 class="profile-name">Budi Santoso</h1>
+            <p class="profile-title">Junior Web Developer & Designer</p>
+            <p class="profile-bio">
+                Halo! Saya sedang mempelajari dasar-dasar <strong>HTML & CSS</strong>. Suka membuat tampilan web yang
+                responsif, rapi, dan interaktif. Selamat datang di bio link saya!
+            </p>
+        </header>
+
+        <!-- Bagian Daftar Link (Navigation) -->
+        <nav class="links-container" aria-label="Koleksi Link Bio">
+
+            <!-- Link 1: GitHub (Portofolio Kode) -->
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="link-card" id="link-github">
+                <div class="link-icon" aria-hidden="true"><i class="fab fa-github"></i></div>
+                <div class="link-content">
+                    <h3>GitHub</h3>
+                    <p>Eksplorasi kode dan proyek open-source saya</p>
+                </div>
+                <div class="link-arrow" aria-hidden="true"><i class="fas fa-chevron-right"></i></div>
+            </a>
+
+            <!-- Link 2: LinkedIn (Koneksi Profesional) -->
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="link-card"
+                id="link-linkedin">
+                <div class="link-icon" aria-hidden="true"><i class="fab fa-linkedin-in"></i></div>
+                <div class="link-content">
+                    <h3>LinkedIn</h3>
+                    <p>Terhubung secara profesional untuk peluang kerja</p>
+                </div>
+                <div class="link-arrow" aria-hidden="true"><i class="fas fa-chevron-right"></i></div>
+            </a>
+
+            <!-- Link 3: Portofolio Web (Karya Kreatif) -->
+            <a href="https://behance.net" target="_blank" rel="noopener noreferrer" class="link-card"
+                id="link-portfolio">
+                <div class="link-icon" aria-hidden="true"><i class="fas fa-briefcase"></i></div>
+                <div class="link-content">
+                    <h3>Portofolio Saya</h3>
+                    <p>Lihat galeri desain dan karya kreatif buatan saya</p>
+                </div>
+                <div class="link-arrow" aria-hidden="true"><i class="fas fa-chevron-right"></i></div>
+            </a>
+
+            <!-- Link 4: Hubungi Lewat Email -->
+            <a href="mailto:budisantoso@example.com" class="link-card" id="link-email">
+                <div class="link-icon" aria-hidden="true"><i class="far fa-envelope"></i></div>
+                <div class="link-content">
+                    <h3>Kirim Email</h3>
+                    <p>Diskusikan proyek baru atau sekadar menyapa</p>
+                </div>
+                <div class="link-arrow" aria-hidden="true"><i class="fas fa-chevron-right"></i></div>
+            </a>
+
+        </nav>
+
+        <!-- Bagian Footer (Media Sosial Ikon dan Hak Cipta) -->
+        <footer class="footer">
+            <div class="social-icons" aria-label="Ikon Sosial Media Tambahan">
+                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i
+                        class="fab fa-twitter"></i></a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i
+                        class="fab fa-instagram"></i></a>
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i
+                        class="fab fa-youtube"></i></a>
+            </div>
+            <p class="copyright">&copy; 2026 Budi Santoso. Dibuat dengan ❤️ untuk belajar HTML & CSS.</p>
+        </footer>
+
+    </main>
+
+</body>
+
+</html>
